@@ -4,6 +4,7 @@ import { firstParam, parseSearchParams, toQueryString } from "@/lib/conditions";
 import { BTN_PRIMARY, CHIP, CHIP_OFF, CHIP_ON, NATIONWIDE, regionShort, situationLabel } from "@/lib/constants";
 import { type SortMode, sortPrograms } from "@/lib/matching";
 import { getMatchingPrograms, getSavedIds, getToday } from "@/lib/programs";
+import { ExampleBanner } from "../_components/example-banner";
 import { Icon } from "../_components/icons";
 import { ProgramCard } from "../_components/program-card";
 import { ListSkeleton } from "../_components/skeletons";
@@ -39,7 +40,7 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
 
   const today = await getToday();
   const [found, savedIds] = await Promise.all([getMatchingPrograms(conditions), getSavedIds()]);
-  const programs = sortPrograms(found, today, sort);
+  const programs = sortPrograms(found, today, sort, conditions);
 
   const conditionChips = [
     `만 ${conditions.age}세`,
@@ -136,6 +137,9 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
         분야별로 둘러보기
         <Icon name="chevronRight" size={18} strokeWidth={2.4} />
       </Link>
+
+      {/* 가상 샘플이 섞여 있을 때만 안내한다 (실제 데이터만 있으면 나오지 않는다) */}
+      {programs.some((p) => p.is_sample) ? <ExampleBanner className="px-0" /> : null}
     </>
   );
 }

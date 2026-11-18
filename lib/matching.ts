@@ -44,7 +44,11 @@ function deadlineRank(p: Program, today: string): [number, number] {
   return [0, info.days];
 }
 
-export function sortPrograms(list: Program[], today: string, mode: SortMode): Program[] {
+/**
+ * 정렬. 마감 임박 → 상시 → 마감됨 순서(R5)를 지키고, 같은 순서 안에서는
+ * 내가 고른 상황과 겹치는 태그가 많은 제도를 위로 올린다(조건을 주었을 때). 그래도 같으면 이름순.
+ */
+export function sortPrograms(list: Program[], today: string, mode: SortMode, c?: Conditions): Program[] {
   const order = CATEGORIES.map((c) => c.key as string);
   return [...list].sort((a, b) => {
     if (mode === "category") {
@@ -55,6 +59,10 @@ export function sortPrograms(list: Program[], today: string, mode: SortMode): Pr
     const [gb, db] = deadlineRank(b, today);
     if (ga !== gb) return ga - gb;
     if (da !== db) return da - db;
+    if (c) {
+      const diff = matchDetail(b, c).sharedTags.length - matchDetail(a, c).sharedTags.length;
+      if (diff !== 0) return diff;
+    }
     return a.name.localeCompare(b.name, "ko");
   });
 }

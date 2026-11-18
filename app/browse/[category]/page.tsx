@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { CATEGORIES, CATEGORY_TILE, CHIP, CHIP_OFF, CHIP_ON, categoryBySlug } from "@/lib/constants";
 import { sortPrograms } from "@/lib/matching";
 import { getProgramsByCategory, getSavedIds, getToday } from "@/lib/programs";
+import { ExampleBanner } from "../../_components/example-banner";
 import { Icon } from "../../_components/icons";
 import { ProgramCard } from "../../_components/program-card";
 import { ListSkeleton } from "../../_components/skeletons";
@@ -111,6 +112,8 @@ async function CategoryList({ params }: { params: Params }) {
           </Link>
         </section>
       )}
+
+      {programs.some((p) => p.is_sample) ? <ExampleBanner className="px-0" /> : null}
     </>
   );
 }

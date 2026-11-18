@@ -1,6 +1,6 @@
 # Steply 데이터베이스 설계 (DB.md) — 초안
 
-> 상태: **표 4개를 classro-dev 에 적용함** (마이그레이션 `steply_create_tables`, 2026-11-18). 샘플 제도 19개 입력함 (`seed-samples.sql`, 2026-11-18. 전부 가상, `is_sample = true`).
+> 상태: **표 4개를 classro-dev 에 적용함** (마이그레이션 `steply_create_tables`, 2026-11-18). **실제 데이터 93개로 교체함** (2026-11-18, 복지로 중앙부처 복지서비스 API → `scripts/import-welfare.mjs`). 가상 샘플 19개(`seed-samples.sql`)는 삭제했다. `source_id`(복지로 서비스 ID) 열을 추가했다.
 > 대상 프로젝트: Supabase **classro-dev** (id `ztridskojrwvfudwokke`, 서울 리전)
 > 이미 있는 표 `cars`, `rentals`, `rooms`, `reservations` 는 건드리지 않는다. 새 표는 모두 `steply_` 로 시작한다.
 
@@ -151,3 +151,11 @@ drop table if exists public.steply_programs;
 - **샘플 제도 15~20개 입력**: 표를 만든 다음, SQL을 따로 보여 드리고 승인받은 뒤 넣는다. (지역·분야·상황이 골고루, 마감일 있음/없음/지남, 90일 넘게 안 본 것 포함)
 - `lib/database.types.ts`: 적용 후 Supabase 타입 생성 도구로 만든다.
 - `lib/supabase.ts`, `.env.local`: 프로젝트 주소와 공개 키는 Supabase에서 조회해서 넣는다. service role 키·VAPID 비밀키는 푸시 기능을 만들 때 따로 승인받는다.
+
+## 8. 실제 데이터 가져오기 (복지로 중앙부처 복지서비스)
+
+- **출처:** 공공데이터포털 15090532 "한국사회보장정보원_중앙부처복지서비스" (무료, 이용허락 제한 없음). 인증키는 `.env.local`의 `DATA_GO_KR_SERVICE_KEY` (서버·스크립트 전용, `NEXT_PUBLIC_` 금지).
+- **방법:** `node --env-file=.env.local scripts/import-welfare.mjs <출력폴더>` 를 실행하면 `welfare-import.json`(확인용)과 `welfare-import.sql`(DB 입력용)이 만들어진다. 스크립트는 DB에 쓰지 않는다. SQL 을 검토한 뒤 Supabase 에서 실행한다(`source_id` 가 같으면 갱신).
+- **열 매핑:** 제도명=servNm, 설명=servDgst(200자까지), 지역=`전국 공통`(중앙부처 서비스), 마감일=비움(상시), 기준일·마지막 확인일=가져온 날, 공식 링크=servDtlLink(복지로 상세), 나이 범위=나이(9~24)별로 조회해서 계산, 분야·상황 태그=이름·요약·관심주제 키워드로 분류(애매하면 태그를 비움).
+- **한계:** 지역별 제도와 마감일이 없다. 청소년 전용이 아닌 서비스(장애인·북한이탈주민 등 특정 집단)도 섞여 있다.
+- **다시 가져오기:** 같은 스크립트로 다시 만들어 실행하면 같은 `source_id` 는 갱신되고 새 것만 추가된다. 사라진 서비스를 지우는 것은 아직 자동이 아니다.

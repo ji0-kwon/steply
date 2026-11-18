@@ -33,6 +33,7 @@ export type Database = {
           official_url: string
           region: string
           situation_tags: string[]
+          source_id: string | null
           summary: string
         }
         Insert: {
@@ -49,6 +50,7 @@ export type Database = {
           official_url: string
           region: string
           situation_tags?: string[]
+          source_id?: string | null
           summary: string
         }
         Update: {
@@ -65,6 +67,7 @@ export type Database = {
           official_url?: string
           region?: string
           situation_tags?: string[]
+          source_id?: string | null
           summary?: string
         }
         Relationships: []

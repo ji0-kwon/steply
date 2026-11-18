@@ -4,6 +4,7 @@ import { BTN_PRIMARY } from "@/lib/constants";
 import { sortPrograms } from "@/lib/matching";
 import { getSavedPrograms, getToday } from "@/lib/programs";
 import { deadlineInfo } from "@/lib/time";
+import { ExampleBanner } from "../_components/example-banner";
 import { Icon } from "../_components/icons";
 import { ProgramCard } from "../_components/program-card";
 import { ListSkeleton } from "../_components/skeletons";
@@ -94,6 +95,8 @@ async function SavedList() {
           </ul>
         </section>
       ) : null}
+
+      {saved.some((p) => p.is_sample) ? <ExampleBanner className="px-0" /> : null}
     </>
   );
 }

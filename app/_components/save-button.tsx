@@ -29,9 +29,15 @@ export function SaveButton({
     const next = !saved;
     startTransition(async () => {
       setOptimisticSaved(next);
-      const result = await setSaved(programId, next);
-      if (result.ok) toast(next ? "저장했어요" : "저장을 풀었어요");
-      else toast(result.message, { long: true }); // 실패 이유는 천천히 읽을 수 있게 오래 보여 준다
+      try {
+        const result = await setSaved(programId, next);
+        if (result.ok) toast(next ? "저장했어요" : "저장을 풀었어요");
+        else toast(result.message, { long: true }); // 실패 이유는 천천히 읽을 수 있게 오래 보여 준다
+      } catch {
+        // 인터넷이 끊겼을 때: 화면이 오류 화면으로 바뀌지 않게 하고, 다시 해 보라고 알린다
+        // (화면의 저장 표시는 transition 이 끝나면 서버 값으로 되돌아온다)
+        toast("인터넷이 끊겨서 저장하지 못했어요. 연결되면 다시 눌러 주세요.", { long: true });
+      }
     });
   }
 

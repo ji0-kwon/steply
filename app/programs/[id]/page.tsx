@@ -168,7 +168,7 @@ async function ProgramDetail({ params }: { params: Params }) {
         {p.is_sample ? <ExampleBanner className="px-0" /> : null}
       </main>
 
-      <div className="sticky bottom-0 z-40 flex gap-3 border-t border-line bg-surface px-4 pb-3 pt-2.5 md:px-8 lg:sticky lg:bottom-auto lg:top-6 lg:col-start-2 lg:row-start-1 lg:flex-col lg:gap-3 lg:rounded-3xl lg:border lg:p-5 lg:shadow-[0_4px_16px_rgba(60,50,40,0.08)]">
+      <div className="sticky bottom-0 z-40 flex gap-3 border-t border-line bg-surface px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2.5 md:px-8 lg:sticky lg:bottom-auto lg:top-6 lg:col-start-2 lg:row-start-1 lg:flex-col lg:gap-3 lg:rounded-3xl lg:border lg:p-5 lg:shadow-[0_4px_16px_rgba(60,50,40,0.08)]">
         <SaveButton programId={p.id} programName={p.name} initialSaved={savedIds.has(p.id)} size="detail" />
         <OfficialLinkButton url={p.official_url} isSample={p.is_sample} />
       </div>

@@ -22,7 +22,7 @@ export function NavView({ pathname }: { pathname: string | null }) {
   return (
     <nav
       aria-label="하단 메뉴"
-      className="sticky bottom-0 z-40 flex gap-2 border-t border-line bg-surface px-4 pb-3 pt-2 md:hidden"
+      className="sticky bottom-0 z-40 flex gap-2 border-t border-line bg-surface px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 md:hidden"
     >
       {TABS.map((tab) => {
         const active = pathname !== null && tab.isActive(pathname);

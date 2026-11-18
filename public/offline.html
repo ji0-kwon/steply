@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f4f0">
+<title>인터넷이 끊겼어요 · Steply</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100dvh; display: flex; align-items: center; justify-content: center;
+    padding: 24px; background: #f5f4f0; color: #2b2622;
+    font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  }
+  main { max-width: 360px; text-align: center; }
+  .mark {
+    width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 18px; background: #ff9330;
+    display: flex; align-items: center; justify-content: center;
+  }
+  h1 { margin: 0 0 8px; font-size: 24px; line-height: 32px; font-weight: 800; }
+  p { margin: 0 0 20px; font-size: 16px; line-height: 26px; color: #5e554d; }
+  button {
+    min-height: 56px; width: 100%; border: 0; border-radius: 16px; background: #ff9330; color: #2b2622;
+    font: inherit; font-size: 17px; font-weight: 800; cursor: pointer;
+  }
+  button:hover { background: #f58220; }
+  :focus-visible { outline: 3px solid #2b2622; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="mark" aria-hidden="true">
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2b2622" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h5v-5h5v-5h5V5h3"/></svg>
+  </div>
+  <h1>인터넷이 끊겼어요</h1>
+  <p>연결되면 다시 열려요. 지원 찾기와 저장은 인터넷이 될 때만 할 수 있어요.</p>
+  <button type="button" onclick="location.reload()">다시 시도하기</button>
+</main>
+</body>
+</html>

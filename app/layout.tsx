@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Nunito, Noto_Sans_KR } from "next/font/google";
 import { Suspense } from "react";
+import { OfflineBanner } from "./_components/offline-banner";
+import { PwaRegister } from "./_components/pwa-register";
 import { SiteHeader } from "./_components/site-header";
 import { SiteHeaderView } from "./_components/site-header-view";
 import { ToastProvider } from "./_components/toast";
@@ -24,12 +26,17 @@ const nunito = Nunito({
 export const metadata: Metadata = {
   title: "Steply · 나에게 맞는 지원 찾기",
   description: "나이·지역·상황만 알려주면, 나에게 맞는 지원을 한곳에서 보여줘요.",
+  applicationName: "Steply",
+  // 아이폰 홈 화면에서 앱으로 열 때의 이름과 모양
+  appleWebApp: { capable: true, title: "Steply", statusBarStyle: "default" },
+  formatDetection: { telephone: false }, // 숫자를 전화번호로 착각해 링크로 바꾸지 않게
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: "#f5f4f0", // 앱 배경색과 같게
+  viewportFit: "cover", // 아이폰의 둥근 모서리·아래 홈 바까지 화면을 쓴다 (아래 여백은 env(safe-area-inset-bottom)으로 확보)
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -44,7 +51,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           >
             본문으로 건너뛰기
           </a>
+          <PwaRegister />
           <div className="flex min-h-dvh flex-col">
+            <OfflineBanner />
             {/* 폰: 폭 480px 열 / 태블릿·컴퓨터(768px~): 폭 1120px 까지 넓어짐 */}
             <div className="mx-auto flex w-full max-w-[480px] flex-1 flex-col bg-paper sm:shadow-[0_0_0_1px_var(--line)] md:max-w-[1120px] md:shadow-none">
               <Suspense fallback={<SiteHeaderView pathname={null} />}>

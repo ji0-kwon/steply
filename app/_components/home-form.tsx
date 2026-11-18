@@ -166,7 +166,8 @@ export function HomeForm() {
 
         {/* 상황 */}
         <fieldset className="flex min-w-0 flex-col gap-3">
-          <legend className="flex w-full items-center gap-2.5">
+          {/* fieldset 안의 legend 는 flex 간격(gap)이 적용되지 않아서, 다른 구역의 제목-내용 간격(12px)과 같게 직접 띄운다 */}
+          <legend className="mb-3 flex w-full items-center gap-2.5">
             <StepBars filled={3} />
             <span className="text-[18px] font-extrabold leading-[26px]">지금 상황</span>
             <span className="ml-auto text-[14px] font-normal leading-5 text-ink3">

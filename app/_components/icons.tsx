@@ -27,7 +27,9 @@ export type IconName =
   | "alert"
   | "refresh"
   | "search"
-  | "steps";
+  | "steps"
+  | "share"
+  | "close";
 
 const PATHS: Record<IconName, ReactNode> = {
   info: (
@@ -147,6 +149,19 @@ const PATHS: Record<IconName, ReactNode> = {
     </>
   ),
   steps: <path d="M3 20h5v-5h5v-5h5V5h3" />,
+  share: (
+    <>
+      <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7" />
+      <path d="m16 6-4-4-4 4" />
+      <path d="M12 2v13" />
+    </>
+  ),
+  close: (
+    <>
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </>
+  ),
 };
 
 export function Icon({

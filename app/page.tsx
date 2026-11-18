@@ -1,6 +1,7 @@
 import { getCurrentUser } from "@/lib/current-user";
 import { HomeForm } from "./_components/home-form";
 import { Icon } from "./_components/icons";
+import { InstallPrompt } from "./_components/install-prompt";
 import { Logo } from "./_components/logo";
 import { TabShell } from "./_components/tab-shell";
 
@@ -50,7 +51,10 @@ export default function HomePage() {
           </p>
         </section>
 
-        <HomeForm />
+        <div className="flex flex-col gap-5">
+          <HomeForm />
+          <InstallPrompt />
+        </div>
       </main>
     </TabShell>
   );

@@ -1,26 +1,100 @@
 @import "tailwindcss";
 
+/* Steply 색·글꼴. 배경은 살짝 어두운 중립 아이보리, 카드는 흰색, 포인트는 상큼한 귤색(--brand 계열). */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --outer: #e9e8e4; /* 폰 폭보다 넓은 화면에서 앱 바깥 */
+  --paper: #f5f4f0; /* 앱 배경: 쌩 흰색보다 살짝 어둡게 (분홍기 없는 중립 아이보리) */
+  --surface: #ffffff; /* 카드·입력칸·칩·아래쪽 탭: 배경 위에 떠 보이도록 흰색 */
+  --soft: #e9e7e1; /* 옅은 면 (안내 상자, 태그 알약) */
+  --line: #dcd8d0; /* 얇은 선 */
+  --edge: #8c8279; /* 입력칸·칩·버튼 테두리: 흰색 3.76 / 앱 배경 3.42 (3:1 이상) */
+  --ink: #2b2622; /* 본문 */
+  --ink2: #5e554d; /* 보조 글 */
+  --ink3: #6f655c; /* 더 옅은 보조 글 (앱 배경 5.17, 옅은 면 4.60) */
+
+  /* 브랜드색: 상큼한 귤색. 같은 색상(hue 27~31°)을 "역할"에 따라 나눠 쓴다.
+     밝은 귤색은 흰 글자와 대비가 2.2:1 이라 읽기 어렵다 → 귤색 면 위에는 항상 짙은 글자(text-ink)를 쓴다.
+     귤색 글자는 흰 바탕에서 안 읽히므로, 글자·링크·아이콘·선택 테두리는 같은 색상의 진한 오렌지(--brand-ink)를 쓴다. */
+  --brand: #ff9330; /* 면: 버튼·로고 칸·일러스트. 위 글자 #2b2622 = 6.74:1 (흰 글자 금지) */
+  --brand-hover: #f58220; /* 버튼을 누르려 할 때. 위 글자 #2b2622 = 5.77:1 */
+  --brand-ink: #a64b00; /* 글자·링크·로고 "ly"·아이콘·선택 테두리: 흰 5.79 / 앱 배경 5.26 / tint 위 4.82 */
+  --brand-tint: #ffe6cf; /* 선택된 칩·저장됨의 옅은 면 (brand-ink 글자 4.82) */
+  --brand-step1: #ffddb5; /* 홈 막대 그림 1단계 (장식) */
+  --brand-step2: #ffb866; /* 홈 막대 그림 2단계 (장식), 3단계는 --brand */
+
+  /* 상태 색: 의미가 다를 때만 쓴다 */
+  --warn-ink: #7a5a1e; /* 주의 글자: 경고 면 5.33 / 앱 배경 5.77 */
+  --warn-bg: #f3ebd3; /* 예시 데이터 띠, 주의 상자 */
+  --ok-ink: #2f6b4a; /* 맞아요 표시: 성공 면 5.49 / 앱 배경 5.74 */
+  --ok-bg: #e9f1ec;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-outer: var(--outer);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-edge: var(--edge);
+  --color-ink: var(--ink);
+  --color-ink2: var(--ink2);
+  --color-ink3: var(--ink3);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-tint: var(--brand-tint);
+  --color-brand-step1: var(--brand-step1);
+  --color-brand-step2: var(--brand-step2);
+  --color-warn-ink: var(--warn-ink);
+  --color-warn-bg: var(--warn-bg);
+  --color-ok-ink: var(--ok-ink);
+  --color-ok-bg: var(--ok-bg);
+  --font-sans: var(--font-noto), "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-brand: var(--font-nunito), var(--font-noto), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--outer);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+/* 넓은 화면에서는 앱 바깥 회색 없이 화면 전체를 앱 배경색으로 */
+@media (min-width: 768px) {
+  body {
+    background: var(--paper);
+  }
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* 키보드로 움직일 때 어디에 있는지 보이게 */
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* 가로로 밀어 보는 칩 줄의 스크롤바 숨김 */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

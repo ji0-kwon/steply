@@ -18,13 +18,17 @@ export function EmptyState({
   description,
   action,
   className,
+  headingLevel = 2,
 }: {
   tone?: Tone;
   title: string;
   description?: string;
   action?: ReactNode;
   className?: string;
+  /** 이 상태가 화면의 주인공(다른 제목이 없는 화면)이면 1 */
+  headingLevel?: 1 | 2;
 }) {
+  const Heading = headingLevel === 1 ? "h1" : "h2";
   return (
     <section
       aria-busy={tone === "loading" || undefined}
@@ -39,7 +43,7 @@ export function EmptyState({
         className={cn("w-30 md:w-35", tone === "loading" && "animate-float")}
       />
       <div className="flex max-w-md flex-col gap-2">
-        <h2 className="text-h3 text-text-primary">{title}</h2>
+        <Heading className="text-h3 text-text-primary">{title}</Heading>
         {description && <p className="text-body-2 text-text-secondary">{description}</p>}
       </div>
       {action}

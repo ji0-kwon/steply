@@ -3,6 +3,16 @@
 `PRD.md`와 `screens.md` 기준. Supabase(Postgres)를 쓴다.
 **이 문서는 계획이다. 테이블 생성(마이그레이션)은 실행 전에 사용자 승인을 받는다.**
 
+## 공유 프로젝트 주의 (classro-dev)
+
+이 서비스는 Supabase 프로젝트 **`classro-dev`**(`ztridskojrwvfudwokke`)를 다른 서비스와 **함께 쓴다.** 2026-11-20에 확인한 기존 테이블: `cars`, `rentals`, `rooms`, `reservations`, `facecheck_photos`, `waveit_*`, `bookshare_*`, 그리고 이전 연습판 Steply가 만든 **`steply_programs`, `steply_saved`, `steply_push_subscriptions`, `steply_push_log`**.
+
+- **이름 규칙:** 이번 Steply가 새로 만드는 모든 DB 이름(테이블, 함수, 트리거, 인덱스, 저장 공간, 예약 작업)은 **`d28_` 접두사**로 시작한다. 이전 연습판이 이미 `steply_` 접두사를 쓰고 있어서 **`steply_`는 쓰지 않는다.** (접두사는 설계자의 판단이다.)
+- **만들기 전 확인:** SQL을 실행하기 전에 같은 이름이 이미 있는지 조회한다. 있으면 멈추고 사용자에게 묻는다. `create ... if not exists`로 조용히 넘어가지 않는다.
+- **기존 것은 건드리지 않는다:** 다른 서비스(이전 `steply_*` 포함)의 테이블, 함수, 정책, 데이터를 바꾸거나 지우지 않는다.
+- **로그인 계정(`auth.users`)은 모든 서비스가 함께 쓴다.** 다른 서비스에 가입한 이메일로 Steply에도 로그인할 수 있다. 우리 테이블의 보호는 계정이 아니라 `user_id` 규칙(RLS)이 한다.
+- **로그인 설정은 프로젝트 전체에 적용된다.** 이메일 인증, 비밀번호 규칙, 이동 주소(redirect URL) 같은 Auth 설정을 Steply 때문에 바꾸면 다른 서비스에도 영향이 간다. 바꾸기 전에 사용자에게 알리고 승인받는다. (PRD는 이메일 인증을 쓰지 않는 것으로 정했다. **2026-11-20 사용자가 확인: `classro-dev`의 "Confirm email"은 이미 꺼져 있다.** 그래서 바꿀 설정이 없다.)
+
 ## 원칙
 
 - 꼭 필요한 것만 저장한다. 제도 내용은 복지로 API에서 읽어 오므로 DB에 복사하지 않는다.
@@ -14,12 +24,12 @@
 | 저장 대상 | 어디에 | 이유 |
 |---|---|---|
 | 이메일, 비밀번호(암호화됨) | Supabase 로그인 기능이 관리하는 `auth.users` | 가입·로그인. 우리가 직접 만들지 않는다 |
-| 저장한 제도 | `public.saved_programs` (새로 만든다) | "내 목록" 화면 |
+| 저장한 제도 | `public.d28_saved_programs` (새로 만든다) | "내 목록" 화면 |
 | 제도 이름·설명·신청방법 | 저장하지 않음 | 복지로 API에서 읽어 오고 서버에서 하루 캐시 |
 | 나이·하고 싶은 것 선택 | 저장하지 않음 | 주소의 쿼리로만 전달 |
 | 경험담, 허용 목록 | 저장하지 않음 | 코드 안 파일 |
 
-## 테이블: `public.saved_programs`
+## 테이블: `public.d28_saved_programs`
 
 | 열 | 형식 | 설명 |
 |---|---|---|
@@ -87,12 +97,12 @@ RLS를 켠다. 규칙은 모두 "내 행만"이다.
 | `/programs` 목록 | 로그인 상태면 내가 저장한 `program_id`를 읽어 카드의 저장 버튼 상태(저장됨/저장)를 표시. 로그아웃이면 없음 |
 | `/programs/[id]` 상세 | 위와 같다. "저장" 누르면 행 추가, "저장됨" 누르면 행 삭제 |
 | `/signup`, `/login` | 로그인 기능(`auth.users`)만 쓴다 |
-| `/saved` 내 목록 | 내 `saved_programs`를 최근 저장 순으로 읽는다. 제도 내용은 `program_id`로 API(캐시)에서 가져온다. "저장 해제"는 행 삭제 |
+| `/saved` 내 목록 | 내 `d28_saved_programs`를 최근 저장 순으로 읽는다. 제도 내용은 `program_id`로 API(캐시)에서 가져온다. "저장 해제"는 행 삭제 |
 
 ## 만들 SQL 초안 (승인 전 실행하지 않음)
 
 ```sql
-create table public.saved_programs (
+create table public.d28_saved_programs (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null default auth.uid()
     references auth.users(id) on delete cascade,
@@ -102,57 +112,57 @@ create table public.saved_programs (
   unique (user_id, program_id)
 );
 
-alter table public.saved_programs enable row level security;
+alter table public.d28_saved_programs enable row level security;
 
 -- 로그인하지 않은 사람은 아무 권한도 없고, 로그인한 사람은 읽기·추가·삭제만 가능
-revoke all on public.saved_programs from anon, authenticated;
-grant select, insert, delete on public.saved_programs to authenticated;
+revoke all on public.d28_saved_programs from anon, authenticated;
+grant select, insert, delete on public.d28_saved_programs to authenticated;
 
 create policy "내 저장 목록 읽기"
-  on public.saved_programs for select
+  on public.d28_saved_programs for select
   to authenticated
   using (user_id = (select auth.uid()));
 
 create policy "내 저장 목록에 추가"
-  on public.saved_programs for insert
+  on public.d28_saved_programs for insert
   to authenticated
   with check (user_id = (select auth.uid()));
 
 create policy "내 저장 목록에서 삭제"
-  on public.saved_programs for delete
+  on public.d28_saved_programs for delete
   to authenticated
   using (user_id = (select auth.uid()));
 
 -- 한 사람이 최대 100개까지만 저장
-create function public.limit_saved_programs()
+create function public.d28_limit_saved_programs()
 returns trigger
 language plpgsql
 security invoker
 set search_path = ''
 as $$
 begin
-  if (select count(*) from public.saved_programs
+  if (select count(*) from public.d28_saved_programs
       where user_id = new.user_id) >= 100 then
-    raise exception 'saved_programs limit reached';
+    raise exception 'd28_saved_programs limit reached';
   end if;
   return new;
 end;
 $$;
 
-create trigger saved_programs_limit
-  before insert on public.saved_programs
-  for each row execute function public.limit_saved_programs();
+create trigger d28_saved_programs_limit
+  before insert on public.d28_saved_programs
+  for each row execute function public.d28_limit_saved_programs();
 ```
 
 ## 확인할 것 (눈으로 확인하는 문장)
 
-- `saved_programs`에 `user_id`, `program_id`, `created_at` 외에 이름·학교·전화번호·사유 열이 없다.
+- `d28_saved_programs`에 `user_id`, `program_id`, `created_at` 외에 이름·학교·전화번호·사유 열이 없다.
 - 계정 A로 저장한 제도가 계정 B의 "내 목록"에 보이지 않는다.
 - 같은 제도의 저장 버튼을 두 번 눌러도 "내 목록"에 한 번만 보인다.
 - 로그아웃 상태에서 `/saved`에 들어가면 `/login`으로 이동한다.
-- Supabase의 보안 점검(advisors)에서 `saved_programs`의 RLS 경고가 없다.
+- Supabase의 보안 점검(advisors)에서 `d28_saved_programs`의 RLS 경고가 없다.
 - 화면을 거치지 않고 다른 사람의 `user_id`로 저장을 시도하면 DB가 거절한다.
-- 로그인하지 않은 상태로 `saved_programs`를 직접 읽으려 하면 DB가 거절한다.
+- 로그인하지 않은 상태로 `d28_saved_programs`를 직접 읽으려 하면 DB가 거절한다.
 - `program_id`에 빈 값이나 41자 이상, 특수문자를 넣으면 DB가 거절한다.
 - 같은 계정으로 101번째 제도를 저장하려 하면 DB가 거절한다.
 - 저장된 행의 `program_id`나 `created_at`을 바꾸려 하면 DB가 거절한다.

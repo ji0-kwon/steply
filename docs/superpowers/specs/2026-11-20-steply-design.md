@@ -82,7 +82,7 @@
 
 **캐시:** 서버에서 제도별 API 응답을 약 하루 보관하고, 보관한 시각을 "정보를 불러온 날짜"로 보여 준다.
 
-**Supabase 테이블 `saved_programs`**
+**Supabase 테이블 `d28_saved_programs`**
 - `user_id`(로그인한 계정), `program_id`(문자열), `created_at`
 - `user_id + program_id`는 중복 저장되지 않게 유일하게 둔다.
 - 행 수준 보안(RLS)을 켜고, 본인의 행만 읽고 쓰고 지울 수 있게 한다.

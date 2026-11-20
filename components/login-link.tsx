@@ -5,6 +5,7 @@
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { withNext } from "@/lib/auth/redirect";
+import { buttonStyles } from "@/components/ui/Button";
 
 export function LoginLink() {
   const pathname = usePathname();
@@ -15,10 +16,7 @@ export function LoginLink() {
 
   const here = search ? `${pathname}?${search}` : pathname;
   return (
-    <Link
-      href={withNext("/login", here)}
-      className="inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-zinc-900 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 dark:text-zinc-50 dark:focus-visible:outline-zinc-50"
-    >
+    <Link href={withNext("/login", here)} className={buttonStyles({ variant: "tertiary" })}>
       로그인
     </Link>
   );

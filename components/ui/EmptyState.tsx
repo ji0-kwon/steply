@@ -1,0 +1,48 @@
+import type { ReactNode } from "react";
+import { Mascot, type MascotState } from "./Mascot";
+import { cn } from "./cn";
+
+type Tone = "default" | "success" | "error" | "loading";
+
+const mascotFor: Record<Tone, MascotState> = {
+  default: "default",
+  success: "happy",
+  error: "surprised",
+  loading: "thinking",
+};
+
+// 빈 화면·완료·오류·대기. 글(제목→안내)이 먼저 읽히고, 캐릭터는 보조이며, 행동 버튼은 맨 아래에 둔다.
+export function EmptyState({
+  tone = "default",
+  title,
+  description,
+  action,
+  className,
+}: {
+  tone?: Tone;
+  title: string;
+  description?: string;
+  action?: ReactNode;
+  className?: string;
+}) {
+  return (
+    <section
+      aria-busy={tone === "loading" || undefined}
+      className={cn(
+        "flex flex-col items-center gap-4 rounded-xl border border-border bg-surface-muted p-6 text-center md:p-8",
+        className,
+      )}
+    >
+      <Mascot
+        state={mascotFor[tone]}
+        size={140}
+        className={cn("w-30 md:w-35", tone === "loading" && "animate-float")}
+      />
+      <div className="flex max-w-md flex-col gap-2">
+        <h2 className="text-h3 text-text-primary">{title}</h2>
+        {description && <p className="text-body-2 text-text-secondary">{description}</p>}
+      </div>
+      {action}
+    </section>
+  );
+}

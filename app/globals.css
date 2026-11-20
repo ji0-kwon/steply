@@ -1,26 +1,139 @@
 @import "tailwindcss";
 
+/* steply 디자인 토큰 (원본: design/steply-design-handoff/docs/tokens.json)
+   색·반경·그림자·모션 값은 여기에만 둔다. 컴포넌트에는 HEX나 px 값을 직접 쓰지 않는다. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Color */
+  --brand-primary: #6E56B8;
+  --brand-primary-hover: #5D45A5;
+  --brand-primary-active: #4F3A91;
+  --brand-primary-subtle: #EEE7FA;
+  --brand-on-primary: #FFFFFF;
+  --brand-secondary: #C9B8EC;
+  --brand-secondary-soft: #E1D7F5;
+  --brand-lavender: #B9A6E0;
+  --brand-accent: #F6E58D;
+  --brand-accent-soft: #FFF6CC;
+  --brand-background: #FAF7F2;
+  --brand-surface: #FFFFFF;
+  --brand-surface-muted: #F4EFFA;
+  --brand-surface-sunken: #F0EAE0;
+  --brand-text-primary: #2E2640;
+  --brand-text-secondary: #5B5370;
+  --brand-text-tertiary: #6C6580;
+  --brand-text-disabled: #A59FB3;
+  --brand-border: #E4DDEE;
+  --brand-border-strong: #857B9C;
+  --brand-border-focus: #5D45A5;
+  --brand-success: #25694A;  --brand-success-soft: #E3F3EA;
+  --brand-warning: #7A4E00;  --brand-warning-soft: #FFF1CC;
+  --brand-error: #A8324F;    --brand-error-soft: #FBE4EA;
+  --brand-info: #2F5F9E;     --brand-info-soft: #E4EEFA;
+
+  /* Radius */
+  --brand-radius-sm: 8px;  --brand-radius-md: 12px;  --brand-radius-lg: 20px;
+  --brand-radius-xl: 28px; --brand-radius-pill: 9999px; --brand-radius-circle: 50%;
+
+  /* Shadow (보라 틴트) */
+  --brand-shadow-0: none;
+  --brand-shadow-1: 0 1px 2px rgba(94,69,165,.06), 0 2px 6px rgba(94,69,165,.06);
+  --brand-shadow-2: 0 4px 12px rgba(94,69,165,.08), 0 8px 24px rgba(94,69,165,.06);
+  --brand-shadow-3: 0 12px 32px rgba(94,69,165,.12), 0 24px 48px rgba(94,69,165,.08);
+
+  /* Motion */
+  --brand-duration-fast: 120ms;
+  --brand-duration-normal: 240ms;
+  --brand-duration-slow: 480ms;
+  --brand-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --brand-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --brand-ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --brand-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* Font — next/font 변수(--font-nunito, --font-noto-sans-kr)는 layout.tsx에서 넣는다 */
+  --brand-font-sans: var(--font-nunito), var(--font-noto-sans-kr), "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--brand-primary);
+  --color-primary-hover: var(--brand-primary-hover);
+  --color-primary-active: var(--brand-primary-active);
+  --color-primary-subtle: var(--brand-primary-subtle);
+  --color-on-primary: var(--brand-on-primary);
+  --color-secondary: var(--brand-secondary);
+  --color-secondary-soft: var(--brand-secondary-soft);
+  --color-lavender: var(--brand-lavender);
+  --color-accent: var(--brand-accent);
+  --color-accent-soft: var(--brand-accent-soft);
+  --color-background: var(--brand-background);
+  --color-surface: var(--brand-surface);
+  --color-surface-muted: var(--brand-surface-muted);
+  --color-surface-sunken: var(--brand-surface-sunken);
+  --color-text-primary: var(--brand-text-primary);
+  --color-text-secondary: var(--brand-text-secondary);
+  --color-text-tertiary: var(--brand-text-tertiary);
+  --color-text-disabled: var(--brand-text-disabled);
+  --color-border: var(--brand-border);
+  --color-border-strong: var(--brand-border-strong);
+  --color-border-focus: var(--brand-border-focus);
+  --color-success: var(--brand-success);  --color-success-soft: var(--brand-success-soft);
+  --color-warning: var(--brand-warning);  --color-warning-soft: var(--brand-warning-soft);
+  --color-error: var(--brand-error);      --color-error-soft: var(--brand-error-soft);
+  --color-info: var(--brand-info);        --color-info-soft: var(--brand-info-soft);
+
+  --radius-sm: var(--brand-radius-sm);
+  --radius-md: var(--brand-radius-md);
+  --radius-lg: var(--brand-radius-lg);
+  --radius-xl: var(--brand-radius-xl);
+  --radius-pill: var(--brand-radius-pill);
+  --radius-circle: var(--brand-radius-circle);
+
+  --shadow-0: var(--brand-shadow-0);
+  --shadow-1: var(--brand-shadow-1);
+  --shadow-2: var(--brand-shadow-2);
+  --shadow-3: var(--brand-shadow-3);
+
+  --font-sans: var(--brand-font-sans);
+  --ease-standard: var(--brand-ease-standard);
+  --ease-emphasized: var(--brand-ease-emphasized);
+  --ease-enter: var(--brand-ease-enter);
+  --ease-exit: var(--brand-ease-exit);
+
+  --text-display: 3rem;      --text-display--line-height: 3.625rem;  --text-display--font-weight: 800; --text-display--letter-spacing: -0.02em;
+  --text-h1: 2.25rem;        --text-h1--line-height: 2.875rem;       --text-h1--font-weight: 700;      --text-h1--letter-spacing: -0.015em;
+  --text-h2: 1.75rem;        --text-h2--line-height: 2.375rem;       --text-h2--font-weight: 700;      --text-h2--letter-spacing: -0.01em;
+  --text-h3: 1.375rem;       --text-h3--line-height: 2rem;           --text-h3--font-weight: 700;
+  --text-body-1: 1.0625rem;  --text-body-1--line-height: 1.75rem;    --text-body-1--letter-spacing: -0.01em;
+  --text-body-2: 0.9375rem;  --text-body-2--line-height: 1.5rem;
+  --text-caption: 0.8125rem; --text-caption--line-height: 1.25rem;   --text-caption--font-weight: 500;
+  --text-label: 0.875rem;    --text-label--line-height: 1.25rem;     --text-label--font-weight: 700;   --text-label--letter-spacing: 0.01em;
+  --text-button: 0.9375rem;  --text-button--line-height: 1.25rem;    --text-button--font-weight: 700;  --text-button--letter-spacing: 0.005em;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@utility duration-fast   { transition-duration: var(--brand-duration-fast); }
+@utility duration-normal { transition-duration: var(--brand-duration-normal); }
+@utility duration-slow   { transition-duration: var(--brand-duration-slow); }
+
+/* 캐릭터의 둥실거림: 대기(로딩) 중에만 쓴다. 4초 주기, 위아래 4px. */
+@keyframes steply-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@utility animate-float { animation: steply-float 4s var(--brand-ease-standard) infinite; }
+
+@layer base {
+  body {
+    background: var(--color-background);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* '동작 줄이기'를 켠 사용자에게는 모든 움직임을 멈춘다. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

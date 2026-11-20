@@ -9,6 +9,7 @@ import { safeNext, withNext } from "@/lib/auth/redirect";
 // 비밀번호는 돌려주지 않는다(안전). 이메일은 화면에서만 쓰고 로그나 저장소에 남기지 않는다.
 export type AuthState = {
   message: string;
+  tone?: "info";
   email?: string;
   over14?: boolean;
   link?: { href: string; label: string };
@@ -84,6 +85,7 @@ export async function signup(_prev: AuthState, formData: FormData): Promise<Auth
   if (!data.session) {
     return {
       message: "가입은 됐어요. 로그인 화면에서 로그인해 볼까?",
+      tone: "info",
       email,
       over14: true,
       link: toLogin,

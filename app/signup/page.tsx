@@ -3,20 +3,23 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { hasSupabaseEnv } from "@/lib/supabase/env";
 import { safeNext } from "@/lib/auth/redirect";
+import { Card } from "@/components/ui/Card";
 import { SignupForm } from "./signup-form";
 
-export const metadata = { title: "가입하기 · Steply" };
+export const metadata = { title: "가입하기 · steply" };
 
 export default function SignupPage({ searchParams }: PageProps<"/signup">) {
   return (
-    <main className="mx-auto w-full max-w-sm flex-1 break-keep px-4 py-10">
-      <h1 className="text-2xl font-semibold text-zinc-900 dark:text-zinc-50">가입하기</h1>
-      <p className="mt-2 text-base text-zinc-700 dark:text-zinc-300">
+    <main className="mx-auto w-full max-w-md flex-1 break-keep px-4 py-10 md:py-16">
+      <h1 className="text-h2 text-text-primary">가입하기</h1>
+      <p className="mt-2 text-body-1 text-text-secondary">
         이메일과 비밀번호만 있으면 돼요. 이름이나 학교는 묻지 않아요.
       </p>
-      <Suspense fallback={<p className="mt-6 text-sm text-zinc-700 dark:text-zinc-300">잠시만요…</p>}>
-        <SignupBody searchParams={searchParams} />
-      </Suspense>
+      <Card className="mt-6">
+        <Suspense fallback={<p className="text-body-2 text-text-secondary">잠시만요…</p>}>
+          <SignupBody searchParams={searchParams} />
+        </Suspense>
+      </Card>
     </main>
   );
 }

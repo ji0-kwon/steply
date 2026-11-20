@@ -42,3 +42,6 @@ next-env.d.ts
 
 # Claude Code 검증 상태 (자동 생성)
 .claude/.verify-state
+
+# 디자인 전달 자료 (로컬에만 둔다)
+/design/

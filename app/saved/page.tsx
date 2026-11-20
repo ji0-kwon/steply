@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { findAllowed } from "@/data/programs";
 import { withNext } from "@/lib/auth/redirect";
 import { getSaved } from "@/lib/saved/queries";
-import { loadProgram, type Program } from "@/lib/welfare/client";
+import { loadPrograms, type Program } from "@/lib/welfare/client";
 import { ProgramCard } from "@/components/program-card";
 import { RetryButton } from "@/components/retry-button";
 import { SaveControl } from "@/components/save-control";
@@ -65,7 +65,7 @@ async function SavedBody() {
     );
   }
 
-  const loaded = await Promise.all(ids.map((id) => loadProgram(id)));
+  const loaded = await loadPrograms(ids);
   const programs = loaded.filter((p): p is Program => p !== null);
 
   if (programs.length === 0) {

@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { AGES, GOALS, parseAge, parseGoal } from "@/lib/choices";
 import { programsFor } from "@/data/programs";
-import { loadProgram, type Program } from "@/lib/welfare/client";
+import { loadPrograms, type Program } from "@/lib/welfare/client";
 import { getSaved } from "@/lib/saved/queries";
 import { SaveControl } from "@/components/save-control";
 import { ProgramCard } from "@/components/program-card";
@@ -72,7 +72,7 @@ async function ProgramsBody({ searchParams }: { searchParams: PageProps<"/progra
 
   const [saved, loaded] = await Promise.all([
     getSaved(),
-    Promise.all(allowed.map((a) => loadProgram(a.id))),
+    loadPrograms(allowed.map((a) => a.id)),
   ]);
   const programs = loaded.filter((p): p is Program => p !== null);
   const here = `/programs?age=${age}&goal=${goal}`;

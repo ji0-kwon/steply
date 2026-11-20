@@ -3,6 +3,7 @@ import { cacheLife } from "next/cache";
 import { findAllowed } from "@/data/programs";
 import { blocks, tagText } from "./xml";
 import { toHttpsUrl } from "./safe-link";
+import { fetchTextWithRetry } from "./fetch-retry";
 
 // 한국사회보장정보원 "중앙부처복지서비스" 상세조회(callTp=D).
 // 키(WELFARE_API_KEY)는 서버에서만 읽고, 주소·키를 로그나 오류 문구에 내보내지 않는다.
@@ -36,12 +37,10 @@ async function fetchDetail(id: string): Promise<Omit<Program, "fetchedAt">> {
   if (!raw) throw new Error("api-key-missing");
   const key = raw.includes("%") ? raw : encodeURIComponent(raw);
 
-  const res = await fetch(
+  // 가끔 응답이 멈추므로 짧게 기다리고 다시 시도한다(fetch-retry.ts).
+  const xml = await fetchTextWithRetry(
     `${BASE}/NationalWelfaredetailedV001?serviceKey=${key}&callTp=D&servId=${id}`,
-    { signal: AbortSignal.timeout(8000) },
   );
-  if (!res.ok) throw new Error(`http-${res.status}`);
-  const xml = await res.text();
   if (tagText(xml, "resultCode") !== "0" || tagText(xml, "servId") !== id) throw new Error("bad-response");
 
   const agency = tagText(xml, "jurMnofNm");

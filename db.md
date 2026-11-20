@@ -2,6 +2,7 @@
 
 `PRD.md`와 `screens.md` 기준. Supabase(Postgres)를 쓴다.
 **이 문서는 계획이다. 테이블 생성(마이그레이션)은 실행 전에 사용자 승인을 받는다.**
+**상태: 2026-11-20 `classro-dev`에 적용 완료.** 만든 과정, 시험 SQL과 결과는 `docs/db-setup-log.md`에 있다.
 
 ## 공유 프로젝트 주의 (classro-dev)
 

@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // 디자인 전달 자료(참고용). 우리 코드가 아니라서 검사 대상에서 뺀다.
+    "design/**",
   ]),
 ]);
 

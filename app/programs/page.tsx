@@ -3,6 +3,8 @@ import Link from "next/link";
 import { AGES, GOALS, parseAge, parseGoal } from "@/lib/choices";
 import { programsFor } from "@/data/programs";
 import { loadProgram, type Program } from "@/lib/welfare/client";
+import { getSaved } from "@/lib/saved/queries";
+import { SaveControl } from "@/components/save-control";
 import { ProgramCard } from "@/components/program-card";
 import { StorySection } from "@/components/story-section";
 import { RetryButton } from "@/components/retry-button";
@@ -68,8 +70,12 @@ async function ProgramsBody({ searchParams }: { searchParams: PageProps<"/progra
     );
   }
 
-  const loaded = await Promise.all(allowed.map((a) => loadProgram(a.id)));
+  const [saved, loaded] = await Promise.all([
+    getSaved(),
+    Promise.all(allowed.map((a) => loadProgram(a.id))),
+  ]);
   const programs = loaded.filter((p): p is Program => p !== null);
+  const here = `/programs?age=${age}&goal=${goal}`;
 
   if (programs.length === 0) {
     return (
@@ -110,7 +116,19 @@ async function ProgramsBody({ searchParams }: { searchParams: PageProps<"/progra
       <ul className="mt-6 grid gap-4 md:grid-cols-2">
         {programs.map((p) => (
           <li key={p.id}>
-            <ProgramCard program={p} href={`/programs/${p.id}?age=${age}&goal=${goal}`} />
+            <ProgramCard
+              program={p}
+              href={`/programs/${p.id}?age=${age}&goal=${goal}`}
+              action={
+                <SaveControl
+                  saved={saved}
+                  programId={p.id}
+                  programName={p.name}
+                  here={here}
+                  linkClassName="-ml-4 md:ml-0"
+                />
+              }
+            />
           </li>
         ))}
       </ul>

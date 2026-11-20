@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { parseAge, parseGoal } from "@/lib/choices";
 import { findAllowed } from "@/data/programs";
 import { loadProgram } from "@/lib/welfare/client";
+import { getSaved } from "@/lib/saved/queries";
+import { SaveControl } from "@/components/save-control";
 import { toTelHref } from "@/lib/welfare/safe-link";
 import { formatKoDate } from "@/lib/format";
 import { RetryButton } from "@/components/retry-button";
@@ -57,17 +59,28 @@ async function ProgramBody({
   const sp = await searchParams;
   const age = parseAge(sp.age);
   const goal = parseGoal(sp.goal);
+  const fromSaved = sp.from === "saved";
   const hasChoice = age && goal;
-  const backHref = hasChoice ? `/programs?age=${age}&goal=${goal}` : "/";
-  const backLabel = hasChoice ? "목록으로 돌아가기" : "처음으로 돌아가기";
+  const backHref = fromSaved ? "/saved" : hasChoice ? `/programs?age=${age}&goal=${goal}` : "/";
+  const backLabel = fromSaved
+    ? "내 목록으로 돌아가기"
+    : hasChoice
+      ? "목록으로 돌아가기"
+      : "처음으로 돌아가기";
+  // 로그인 뒤에 이 화면으로 돌아오기 위한 주소
+  const here = fromSaved
+    ? `/programs/${id}?from=saved`
+    : hasChoice
+      ? `/programs/${id}?age=${age}&goal=${goal}`
+      : `/programs/${id}`;
   const back = (
-    <Link href={backHref} className={buttonStyles({ variant: "tertiary" })}>
+    <Link href={backHref} className={buttonStyles({ variant: "tertiary", className: "-ml-4" })}>
       <span aria-hidden>←</span>
       {backLabel}
     </Link>
   );
 
-  const program = await loadProgram(id);
+  const [program, saved] = await Promise.all([loadProgram(id), getSaved()]);
   if (!program) {
     return (
       <>
@@ -106,6 +119,15 @@ async function ProgramBody({
           <span className="sr-only"> (새 창에서 열려요)</span>
         </a>
         <p className="text-caption text-text-tertiary">복지로의 안내 페이지가 새 창에서 열려요.</p>
+      </div>
+      <div className="mt-4">
+        <SaveControl
+          saved={saved}
+          programId={program.id}
+          programName={program.name}
+          here={here}
+          linkClassName="-ml-4"
+        />
       </div>
 
       <Section title="누구를 위한 제도예요?">

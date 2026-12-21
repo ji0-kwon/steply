@@ -5,6 +5,14 @@ const NAMED: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', a
 
 export function decodeEntities(s: string): string {
   return s
+    // API가 숫자 표기를 두 번 감싸 보낼 때가 있다("&amp;#9312;" → ①). 한 겹을 먼저 벗긴다.
+    // 글자를 바꾸는 게 아니라 원래 글자로 되돌리는 일이다.
+    // 영문 밖의 글자(코드 128 이상: 한글·①·• 등)만 되돌린다. "&amp;#60;"처럼 원문이 일부러 쓴
+    // 기호 표기(<, >, & 등)는 그대로 둬서 원문을 바꾸지 않는다.
+    .replace(/&amp;(#x[0-9a-f]+|#\d+);/gi, (m, g: string) => {
+      const code = g[1].toLowerCase() === "x" ? parseInt(g.slice(2), 16) : parseInt(g.slice(1), 10);
+      return code >= 128 ? `&${g};` : m;
+    })
     // API가 줄바꿈 대신 보내는 "&#13;"는 줄바꿈으로 바꾼다(뒤에 \n이 붙어 와도 한 번만).
     .replace(/&#(?:13|x0?d);\r?\n?/gi, "\n")
     .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, g: string) => {

@@ -29,7 +29,7 @@
 - `git push --force`, `git reset --hard`, 브랜치·기록 삭제를 승인 없이 하지 않는다.
 
 ## 브랜치
-- 작업 브랜치는 **`d28-steply`**(원격 `kwonji1238-web/steply`). 이전 연습판이 있는 **`master`는 건드리지 않는다.**
+- 작업 브랜치는 **`d28-steply`**(원격 `ji0-kwon/steply`). 이전 연습판이 있는 **`master`는 건드리지 않는다.**
 - `master`와는 기록이 이어져 있지 않다. 합치거나 `master`로 올리는 일은 사용자와 방법을 정한 뒤에 한다.
 
 ## 말하는 방식

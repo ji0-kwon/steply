@@ -26,7 +26,7 @@
 | 스타일 / 검사 | **Tailwind CSS 4.3.3** / **ESLint 9** |
 | 로그인·DB | **Supabase** (이메일·비밀번호). 프로젝트 `classro-dev`를 **다른 서비스와 함께** 쓴다 |
 | 제도 정보 | **복지로 공공데이터 API** (중앙부처복지서비스), 서버에서만 호출, 응답은 XML |
-| 배포 | 미정. 작업 브랜치 `d28-steply` (원격 `kwonji1238-web/steply`), `master`는 이전 연습판이라 건드리지 않는다 |
+| 배포 | 미정. 작업 브랜치 `d28-steply` (원격 `ji0-kwon/steply`), `master`는 이전 연습판이라 건드리지 않는다 |
 
 ```
 npm run dev | npm run build | npm run lint | npx tsc --noEmit

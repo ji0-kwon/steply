@@ -113,12 +113,39 @@
 @utility duration-normal { transition-duration: var(--brand-duration-normal); }
 @utility duration-slow   { transition-duration: var(--brand-duration-slow); }
 
-/* 캐릭터의 둥실거림: 대기(로딩) 중에만 쓴다. 4초 주기, 위아래 4px. */
+/* 캐릭터의 둥실거림: 대기(로딩) 화면에 쓴다. 4초 주기, 위아래 4px.
+   첫 화면 캐릭터는 아래 .mascot-* 규칙을 따로 쓴다(사용자 승인한 디자인). */
 @keyframes steply-float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-4px); }
 }
 @utility animate-float { animation: steply-float 4s var(--brand-ease-standard) infinite; }
+
+/* 첫 화면 3D 캐릭터(components/home-mascot.tsx)
+   등장: 0.48초 동안 아래에서 살짝 떠오르며 나타난다(한 번만).
+   대기: 등장이 끝나면 4초 주기로 위아래 6px, 세 번만 둥실거리고 멈춘다. 그림자는 올라갈 때 작고 옅어진다. */
+@keyframes steply-mascot-enter {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes steply-mascot-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes steply-mascot-shadow {
+  /* 가운데 맞춤은 Tailwind의 translate 속성이 맡으므로 여기서는 크기만 바꾼다 */
+  0%, 100% { transform: scaleX(1); opacity: 1; }
+  50% { transform: scaleX(0.85); opacity: 0.6; }
+}
+.mascot-enter {
+  animation: steply-mascot-enter var(--brand-duration-slow) var(--brand-ease-enter) both;
+}
+.mascot-float {
+  animation: steply-mascot-float 4s var(--brand-ease-standard) var(--brand-duration-slow) 3;
+}
+.mascot-shadow {
+  animation: steply-mascot-shadow 4s var(--brand-ease-standard) var(--brand-duration-slow) 3;
+}
 
 @layer base {
   body {
@@ -126,6 +153,12 @@
     color: var(--color-text-primary);
     font-family: var(--font-sans);
   }
+}
+
+/* 폰(md 미만): 첫 화면 "맞는 제도 보기" 버튼이 화면 아래에 붙어 있을 때,
+   키보드로 옮긴 포커스가 그 뒤로 가려지지 않도록 스크롤할 때 아래쪽 여백을 둔다. */
+@media (width < 48rem) {
+  html { scroll-padding-bottom: 8rem; }
 }
 
 /* '동작 줄이기'를 켠 사용자에게는 모든 움직임을 멈춘다. */

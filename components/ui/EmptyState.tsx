@@ -2,12 +2,15 @@ import type { ReactNode } from "react";
 import { Mascot, type MascotState } from "./Mascot";
 import { cn } from "./cn";
 
-type Tone = "default" | "success" | "error" | "loading";
+type Tone = "default" | "success" | "error" | "notFound" | "loading";
 
+// 불러오기 실패(error)는 놀란 얼굴보다 "괜찮아, 다시 해보자"가 맞아 응원 표정을 쓴다.
+// 놀란 표정은 없는 주소·없는 제도(notFound)처럼 가벼운 상황에만 쓴다.
 const mascotFor: Record<Tone, MascotState> = {
   default: "default",
   success: "happy",
-  error: "surprised",
+  error: "encouraging",
+  notFound: "surprised",
   loading: "thinking",
 };
 
@@ -40,6 +43,7 @@ export function EmptyState({
       <Mascot
         state={mascotFor[tone]}
         size={140}
+        eager={tone === "loading"}
         className={cn("w-30 md:w-35", tone === "loading" && "animate-float")}
       />
       <div className="flex max-w-md flex-col gap-2">

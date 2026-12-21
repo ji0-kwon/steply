@@ -15,10 +15,11 @@ export function ChooseForm() {
   const ready = age !== "" && goal !== "";
 
   return (
-    <Card className="mt-8">
-      <Form action="/programs" className="flex flex-col gap-6">
+    // 폰에서는 간격을 줄여 "맞는 제도 보기" 버튼이 첫 화면 가까이에 오게 한다(컴퓨터는 그대로).
+    <Card className="mt-5 md:mt-8">
+      <Form action="/programs" className="flex flex-col gap-4 md:gap-6">
         <fieldset className="flex flex-col gap-3">
-          <legend className="mb-3 text-body-1 font-bold text-text-primary">나이대</legend>
+          <legend className="mb-2 text-body-1 md:mb-3 font-bold text-text-primary">나이대</legend>
           <div className="flex flex-wrap gap-2">
             {AGES.map((a) => (
               <ChoiceChip key={a.value} name="age" value={a.value} label={a.label} checked={age === a.value} onChange={setAge} />
@@ -27,7 +28,7 @@ export function ChooseForm() {
         </fieldset>
 
         <fieldset className="flex flex-col gap-3">
-          <legend className="mb-3 text-body-1 font-bold text-text-primary">지금 하고 싶은 것</legend>
+          <legend className="mb-2 text-body-1 md:mb-3 font-bold text-text-primary">지금 하고 싶은 것</legend>
           <div className="flex flex-wrap gap-2">
             {GOALS.map((g) => (
               <ChoiceChip key={g.value} name="goal" value={g.value} label={g.label} checked={goal === g.value} onChange={setGoal} />
@@ -35,7 +36,18 @@ export function ChooseForm() {
           </div>
         </fieldset>
 
-        <div className="flex flex-col gap-2">
+        {/* 폰: 둘 다 고르고 나면 버튼을 화면 아래에 붙여 바로 누를 수 있게 한다(사용자 승인, 2026-12-22).
+            고르는 중에는 원래 자리에 두어 두 번째 질문을 가리지 않는다.
+            카드 안에서만 붙어 있다가 카드 끝에 오면 제자리로 돌아간다.
+            아래 여백의 safe-area 값은 viewport에 viewportFit:"cover"가 없어 지금은 0이라, 실제로는 1rem이 들어간다.
+            컴퓨터(md~): 원래 자리 그대로. */}
+        <div
+          className={
+            ready
+              ? "sticky bottom-0 -mx-4 -mb-4 flex flex-col gap-2 rounded-b-lg border-t border-border bg-surface px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] md:static md:m-0 md:rounded-none md:border-0 md:bg-transparent md:p-0"
+              : "flex flex-col gap-2"
+          }
+        >
           <Button type="submit" size="lg" disabled={!ready} className="w-full md:w-auto md:self-start">
             맞는 제도 보기
           </Button>

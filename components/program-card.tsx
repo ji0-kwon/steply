@@ -39,8 +39,10 @@ export function ProgramCard({
       </p>
       <div className="flex flex-wrap items-center justify-between gap-2">
         {/* 글자 모양 버튼은 안쪽 여백만큼 들어가 보여서, 카드 글의 왼쪽 줄에 맞춘다 */}
-        <Link href={href} className={buttonStyles({ variant: "tertiary", className: "-ml-4 md:-ml-5" })}>
+        <Link href={href} className={buttonStyles({ variant: "tertiary", className: "-ml-5" })}>
           자세히 보기
+          {/* 화면 읽기 프로그램에서 링크 목록만 들어도 어느 제도인지 알 수 있게 */}
+          <span className="sr-only">: {program.name}</span>
         </Link>
         {action}
       </div>

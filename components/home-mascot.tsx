@@ -3,7 +3,7 @@ import Image from "next/image";
 // 첫 화면 전용 3D 캐릭터. 움직임은 CSS만 쓰므로 서버 컴포넌트로 둔다.
 // 1) 처음에 살짝 떠오르며 나타나고  2) 이후 4초 주기로 세 번 둥실거린 뒤 멈추며  3) 바닥 그림자가 그에 맞춰 줄었다 커진다.
 // 고르는 동안 눈길이 선택지로 가도록 계속 반복하지 않는다(사용자 승인한 첫 화면 모션).
-// 장식 그림이라 alt를 비워 화면 읽기 도구가 건너뛴다. '동작 줄이기'를 켜면 globals.css 규칙으로 멈춘다.
+// 장식 그림이라 alt를 비워 화면 읽기 도구가 건너뛴다. '동작 줄이기'를 켜면 globals.css 규칙(.mascot-*)으로 멈춘다.
 export function HomeMascot() {
   return (
     <div className="mascot-enter relative w-28 md:w-48">

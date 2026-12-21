@@ -34,6 +34,8 @@ export function EmptyState({
   const Heading = headingLevel === 1 ? "h1" : "h2";
   return (
     <section
+      // 기다리는 중이라는 걸 화면 읽기 프로그램도 읽어 주도록 상태 영역으로 알린다.
+      role={tone === "loading" ? "status" : undefined}
       aria-busy={tone === "loading" || undefined}
       className={cn(
         "flex flex-col items-center gap-4 rounded-xl border border-border bg-surface-muted p-6 text-center md:p-8",

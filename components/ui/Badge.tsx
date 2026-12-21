@@ -21,7 +21,8 @@ export function Badge({
     <span
       {...rest}
       className={cn(
-        "inline-flex h-6 items-center whitespace-nowrap rounded-pill px-2 text-caption font-bold",
+        // 짧으면 한 줄 알약 모양, 기관 이름처럼 길면 화면 밖으로 넘치지 않고 줄을 바꾼다.
+        "inline-flex min-h-6 max-w-full items-center break-keep rounded-md px-2 py-0.5 text-caption font-bold",
         tones[tone],
         className,
       )}

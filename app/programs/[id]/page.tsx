@@ -74,7 +74,7 @@ async function ProgramBody({
       ? `/programs/${id}?age=${age}&goal=${goal}`
       : `/programs/${id}`;
   const back = (
-    <Link href={backHref} className={buttonStyles({ variant: "tertiary", className: "-ml-4" })}>
+    <Link href={backHref} className={buttonStyles({ variant: "tertiary", className: "-ml-4 md:-ml-5" })}>
       <span aria-hidden>←</span>
       {backLabel}
     </Link>
@@ -126,7 +126,7 @@ async function ProgramBody({
           programId={program.id}
           programName={program.name}
           here={here}
-          linkClassName="-ml-4"
+          linkClassName="-ml-4 md:-ml-5"
         />
       </div>
 

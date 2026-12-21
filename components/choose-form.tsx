@@ -8,6 +8,7 @@ import { AGES, GOALS } from "@/lib/choices";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { ChoiceChip } from "@/components/ui/ChoiceChip";
+import { markSearchStart } from "@/components/min-loading";
 
 export function ChooseForm() {
   const [age, setAge] = useState("");
@@ -17,7 +18,8 @@ export function ChooseForm() {
   return (
     // 폰에서는 간격을 줄여 "맞는 제도 보기" 버튼이 첫 화면 가까이에 오게 한다(컴퓨터는 그대로).
     <Card className="mt-5 md:mt-8">
-      <Form action="/programs" className="flex flex-col gap-4 md:gap-6">
+      {/* 누른 시각만 기록해서, 목록 화면이 안내를 3초 보여 주게 한다(min-loading.tsx). */}
+      <Form action="/programs" onSubmit={markSearchStart} className="flex flex-col gap-4 md:gap-6">
         <fieldset className="flex flex-col gap-3">
           <legend className="mb-2 text-body-1 md:mb-3 font-bold text-text-primary">나이대</legend>
           <div className="flex flex-wrap gap-2">
